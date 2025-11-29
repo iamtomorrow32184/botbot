@@ -1,119 +1,62 @@
-saibot - a modern python discord bot
-a fully functional, modern discord bot built with python and the powerful discord.py framework (using commands.bot). saibot is designed to be highly responsive, featuring external api integration, robust command handling, and custom keyword responses.
+# Saibot
 
-this project demonstrates proficiency in asynchronous programming, external api integration, and professional bot development architecture.
+![Python Version](https://img.shields.io/badge/python-3.13%2B-blue)
 
-features
-1. external api integration
+**Saibot** is a robust, asynchronous Discord bot engineered with Python and the `discord.py` framework. It serves as a demonstration of scalable bot architecture, featuring RESTful API integration, event-driven message handling, and real-time latency monitoring.
 
-!joke: fetches a random dad joke from the icanhazdadjoke.com api, showcasing external api request handling using the requests library.
+---
 
-2. custom and utility commands
+## 🔗 Add to Server
+You can invite Saibot to your Discord server to test its functionality directly using the link below:
 
-saibot uses the ! prefix for all commands. use !help in discord to see a full list.
+[**Invite Saibot to Your Server**](https://discord.com/oauth2/authorize?client_id=1428217521831411882&permissions=116736&integration_type=0&scope=bot)
 
-command
+---
 
-description
+## 🛠 Technical Highlights
 
-example
+This project demonstrates proficiency in the following core areas:
 
-!hello
+* **Asynchronous Programming:** Utilizes Python's `asyncio` library to handle non-blocking operations, ensuring the bot remains responsive even during network requests or heavy processing.
+* **REST API Integration:** Implements the `requests` library to consume external endpoints (e.g., `icanhazdadjoke` API), parsing JSON data dynamically.
+* **Event-Driven Architecture:** Uses listeners (`@bot.event`) to process message streams in real-time for context-aware responses (e.g., keyword detection).
+* **Security Best Practices:** Structured to support environment variable management for sensitive token handling.
 
-a friendly greeting from saibot.
+---
 
-!hello
+## ⚡ Features & Commands
 
-!ping
+Saibot utilizes the standard `!` prefix for command execution.
 
-checks the bot's current latency (speed).
+### Utilities
+| Command | Description | Technical Function |
+| :--- | :--- | :--- |
+| `!ping` | Checks bot latency. | Measures WebSocket heartbeat latency in ms. |
+| `!serverinfo` | Server analytics. | Fetches `ctx.guild` metadata (member count, region, ID). |
+| `!userinfo [member]` | User analytics. | Introspects `discord.Member` objects for join dates/roles. |
+| `!help` | Command directory. | Dynamically generates a list of available cogs/commands. |
 
-!ping
+### Fun & Logic
+| Command | Description | Technical Function |
+| :--- | :--- | :--- |
+| `!joke` | random Dad Joke. | `GET` request to external JSON API. |
+| `!roll [n]` | RNG Roller. | Uses `random` module with boundary validation. |
+| `!8ball [q]` | Magic 8-Ball. | Random selection from pre-defined array structures. |
 
-!roll [num]
+### Event Listeners
+* **Keyword Detection:** The bot listens to the message stream for specific substrings (e.g., "climbing") to trigger context-specific engagement without explicit command invocation.
 
-rolls a random number up to 100 (or specified max).
+---
 
-!roll 500
+## 💻 Local Development Setup
 
-!flip
+To run this bot locally for development or testing purposes, follow these standard procedures.
 
-flips a coin (heads or tails).
+### Prerequisites
+* Python 3.13+
+* A Discord Developer Application (Bot Token)
 
-!flip
-
-!8ball [question]
-
-asks the magic 8ball a question.
-
-!8ball will i climb today?
-
-!serverinfo
-
-returns detailed information about the current discord server.
-
-!serverinfo
-
-!userinfo
-
-returns information about you or a tagged member.
-
-!userinfo @sai
-
-!saibot [q]
-
-playful, context-aware advice.
-
-!saibot what should i eat
-
-3. custom keyword responses
-
-climbing: the bot automatically responds to any message containing the word "climbing" (case-insensitive) with a fun, climbing-themed phrase.
-
-saibot advice: the bot provides custom, sometimes aggressive, responses when the question includes keywords like kill or eliminate.
-
-technical stack
-language: python 3.13+
-
-framework: discord.py (using commands.bot)
-
-libraries: requests (for external api calls), random
-
-architecture: uses async/await for efficient, non-blocking operations.
-
-development environment: developed on macos, requiring specific configuration for ssl certificates to ensure secure api communication.
-
-setup and installation
-to run saibot locally, follow these steps:
-
-prerequisites
-
-install python 3.13+
-
-create a discord bot application and get your bot token.
-
-enable the message content intent in the discord developer portal.
-
-cloning the repository
-
-git clone [your-repository-url]
-cd sai-bot
-
-dependencies
-
-install the necessary python libraries:
-
-/path/to/your/python3 -m pip install discord requests
-
-(note: replace /path/to/your/python3 with the correct path found during troubleshooting, e.g., /library/frameworks/python.framework/versions/3.13/bin/python3)
-
-running the bot
-
-secure your token: for production use, you must not commit your token directly. use a tool like environment variables. for local testing, replace the token at the bottom of bot.py.
-
-run the script from your terminal:
-
-/path/to/your/python3 bot.py
-
-contributions
-contributions, bug reports, and feature suggestions are welcome!
+### 1. Clone the Repository
+```bash
+git clone [https://github.com/saimongh/botbot.git](https://github.com/saimongh/botbot.git)
+cd botbot
